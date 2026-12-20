@@ -93,4 +93,22 @@ class CalculatorTest {
     void divideMinValueByMinusOne() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 0.0001);
+    }
+
+    @Test
+    @DisplayName("percentOf: тоологч 0")
+    void percentOfZeroNumerator() {
+        assertEquals(0.0, calc.percentOf(0, 5), 0.0001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваагч 0 үед 0 буцаана")
+    void percentOfZeroDivisor() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.0001);
+    }
 }
